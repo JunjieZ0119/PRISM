@@ -1,0 +1,17 @@
+{
+  "datasets": {
+    "baby": ["default", "wide", "dim192"],
+    "sports": ["default", "wide"],
+    "clothing": ["default", "wide", "dim192"],
+    "microlens": ["default", "wide"]
+  },
+  "profiles": {
+    "default": {},
+    "wide": {"embedding_size": 128},
+    "dim192": {"embedding_size": 192}
+  },
+  "schedules": {
+    "default": {"epochs": 100, "eval_start": 30, "eval_every": 5, "patience": 4},
+    "dim192": {"epochs": 52, "eval_start": 14, "eval_every": 2, "patience": 6}
+  }
+}

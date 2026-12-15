@@ -1,0 +1,34 @@
+{
+  "baby": {
+    "files": {
+      "baby.inter": "e0abb033ea5cc538bb2becd8c3dc50b619f28f7974ba61f5ed11ce27cf405940",
+      "image_feat.npy": "36c3be592b98506189a7d5de71b21577cf626f0293b539d861534673b3e9fd70",
+      "text_feat.npy": "6667f2ad655c9ecc97cb3383f58988864ef51ec0b39c158b15986c66769f2dc4"
+    },
+    "parts": 3
+  },
+  "sports": {
+    "files": {
+      "sports.inter": "b8a43979c7984a01a8ab9713ea29a3cf13a65b1784dbadc2162fa932daf1c6a0",
+      "image_feat.npy": "222f924a0694b6c7e2bc26ea4bc2ef4ec89f7045aa5105ef463af8455c7a7695",
+      "text_feat.npy": "27d6087f0d8644b8245c60052425530c6446dffe61024b8126db0009ad94de84"
+    },
+    "parts": 6
+  },
+  "clothing": {
+    "files": {
+      "clothing.inter": "1d142e4d14079cc509ac2003978eb945f7759d8875d003345cbc863dc303235a",
+      "image_feat.npy": "050ea2d0d05bdd441053cc4d9ac38fd570c9611cc49357f442c1c7b8c9943fbc",
+      "text_feat.npy": "17d9e036514283fb0a0dda71789fe56d0c128b60d8f350e7b7ab83ac4c5960dd"
+    },
+    "parts": 7
+  },
+  "microlens": {
+    "files": {
+      "microlens.inter": "bdc0bda6725ecec664178199a6f3b7024c52c30ab0c170e7bcfd547310cd16d7",
+      "image_feat.npy": "39de7154581be32f32f3ad0a90d4c0c1410537722d8209c880b8962afcaabbd3",
+      "text_feat.npy": "40d087f70d6561189c00622d69cfabbf728c1b9982f05136c850098385697981"
+    },
+    "parts": 7
+  }
+}

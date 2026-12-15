@@ -1,0 +1,44 @@
+# Backbone
+seed: 999
+embedding_size: 64
+n_ui_layers: 4
+n_layers: 1
+learning_rate: 0.001
+learning_rate_scheduler: [0.96, 50]
+weight_decay: 0.0
+reg_weight: 0.0001
+cl_loss: 0.01
+temperature: 0.2
+image_knn_k: 40
+text_knn_k: 15
+dropout_rate: 0.1
+train_batch_size: 2048
+eval_batch_size: 256
+
+# Optional auxiliary losses (disabled in the default model)
+enable_dual_geometry: false
+geometry_weight: 0.0
+common_loss_weight: 0.01
+specific_loss_weight: 0.001
+recon_loss_weight: 0.01
+aux_decay_epochs: 20
+
+# Recent interactions and heat diffusion
+prism_enable_key_recon: True
+prism_score_with_key_recon: True
+prism_key_recon_view: text
+prism_key_recon_norm: pos_zscore
+prism_key_recon_kernel: heat
+prism_key_recon_order: 3
+prism_key_recon_heat_beta: 0.5
+prism_key_recon_include_seed: False
+prism_recent_k: 5
+prism_recent_alpha: 0.107
+prism_pop_alpha: 0.002
+prism_key_recon_gamma_init: 0.064
+prism_key_recon_gamma_cap: 0.12
+
+# Marginal adjustment
+prfd_enabled: true
+prfd_gain: 0.005
+prfd_lift_scale: 100.0
