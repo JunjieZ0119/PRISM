@@ -1,7 +1,8 @@
 <h1 align="center">PRISM</h1>
 
 <p align="center">
-  <strong>PRISM: Preservative Response Denoising for Multimodal Recommendation</strong><br>
+  <strong>PRISM:</strong><br>
+  Preservative Response Denoising for Multimodal Recommendation
 </p>
 
 <p align="center">
