@@ -59,63 +59,6 @@ python run.py --dataset baby --seed 999 --users 0,1,2
 
 Replace `baby` with any dataset argument in the table. The runner prepares missing data and detects CUDA automatically. Pass `--device cpu` to run on CPU. Each invocation uses one training seed. For a multi-seed comparison, run each method with the same list of seeds and average each metric across runs.
 
-## Training and evaluation
-
-PRISM fits the backbone on training interactions only. The user–item graph, negative-sampling histories, recent queries, popularity counts and response references all use the same training split. Each query gives equal weight to the user's five most recent training interactions, or to all available training interactions if there are fewer than five.
-
-| Stage | Model and histories | Ranking candidates |
-| :--- | :--- | :--- |
-| Validation | Training split | All items except training items |
-| Test | Same selected checkpoint, histories and response references | All items except training and validation items |
-
-The runner compares 64- and 128-dimensional backbones on each dataset. Baby and Clothing also include a 192-dimensional candidate. Run a single dataset independently with `--dataset`. The [backbone settings](configs/backbones.json) specify when to start validation and how long to continue if Recall@20 stops improving.
-
-| Embedding size | First validation | Check every | Patience | Maximum epochs |
-| ---: | ---: | ---: | ---: | ---: |
-| 64 or 128 | 30 | 5 epochs | 4 checks | 100 |
-| 192 | 14 | 2 epochs | 6 checks | 52 |
-
-PRISM selects a checkpoint by validation Recall@20. It breaks ties by validation NDCG@20 and then by evaluation order. With the backbone frozen, it uses the same criterion to select the [scoring coefficients](configs/validation.json).
-
-1. Compare 48 combinations of recent-history, heat-recovery and popularity weights.
-2. At the selected base setting, compare the two residual weights and the reference interval level.
-3. With both residuals active, vary the recent-history and popularity weights together. A negative popularity coefficient lowers the scores of items with above-average log interaction counts.
-4. Compare nearby values of the heat-recovery, marginal and conditional weights together.
-
-Every stage retains the earlier candidates and skips duplicate settings. All comparisons use the full catalog after masking training items. The search uses the existing PRISM scoring terms and performs no further gradient updates.
-
-Before testing, PRISM checks the checkpoint and response bank against their recorded hashes and replays validation. Small numerical differences in sparse GPU operations can affect the order of nearly tied items. The replay check allows an absolute metric difference of at most `1e-7` and logs any deviation. Test metrics are calculated from the resulting rankings.
-
-## Separate validation and testing
-
-To inspect the selection before testing, run these two stages in a fresh output directory.
-
-```bash
-python run.py --device cuda --seed 999 --validation-only
-python run.py --device cuda --seed 999 --from-selection
-```
-
-The second command evaluates the saved model directly. Use the same `--dataset`, `--seed` and `--output` values for both stages. Add `--resume` to reuse completed stages or read a saved test report.
-
-## Outputs
-
-Each dataset writes to `benchmark_runs/<seed>/<dataset>/` by default. Use `--output PATH` to change the root directory.
-
-| File | Contents |
-| :--- | :--- |
-| `backbone_selection.json` | Chosen profile, epoch and validation scores |
-| `backbones/<profile>/protocol.json` | Training and validation counts, visible histories and ranking masks |
-| `calibration/selection.json` | Selected scoring parameters and validation scores |
-| `calibration/test.json` | Test Recall and NDCG at 10 and 20 in `selected_result.metrics` |
-| `recommendations.json` | Optional ranked items requested with `--users` |
-
-## Tests
-
-```bash
-python -m pip install pytest
-python -m pytest -q
-```
-
 ## Acknowledgments
 
 The model inputs, training sampler, and graph utilities build on [MMRec](https://github.com/enoche/MMRec). Its [license](licenses/MMRec-GPL-3.0.txt) is included. The datasets remain subject to the terms of their respective providers.
